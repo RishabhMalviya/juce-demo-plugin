@@ -16,6 +16,10 @@ FetchContent_Declare(
 )
 FetchContent_MakeAvailable(JUCE)
 
+set(PLUGIN_FORMATS VST3)
+if(APPLE)
+    list(APPEND PLUGIN_FORMATS AU)
+endif()
 juce_add_plugin(MyPlugin
     COMPANY_NAME             "MyCompany"
     BUNDLE_ID                "com.mycompany.myplugin"
@@ -26,7 +30,7 @@ juce_add_plugin(MyPlugin
     COPY_PLUGIN_AFTER_BUILD  TRUE
     PLUGIN_MANUFACTURER_CODE Mcmp
     PLUGIN_CODE              Mplg
-    FORMATS                  VST3
+    FORMATS                  ${PLUGIN_FORMATS}
     PRODUCT_NAME             "MyPlugin"
 )
 
